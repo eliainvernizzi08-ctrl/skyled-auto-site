@@ -91,11 +91,16 @@
   const skyObs = new ResizeObserver(draw);
   skyObs.observe(cv);
 
-  // Bouton « rendez-vous » fixé en bas sur téléphone, visible une fois le haut de page passé.
-  const dock = document.querySelector('.dock'), ctas = document.querySelector('.hero .ctas');
-  if (dock && ctas && 'IntersectionObserver' in window) {
-    const dockObs = new IntersectionObserver(([e]) => dock.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0));
-    dockObs.observe(ctas);
+  // Bouton « rendez-vous » fixé en bas sur téléphone, visible seulement tout en bas de la page.
+  const dock = document.querySelector('.dock');
+  if (dock) {
+    const dockUpdate = () => {
+      const left = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      dock.classList.toggle('on', left < 160);
+    };
+    addEventListener('scroll', dockUpdate, { passive: true });
+    addEventListener('resize', dockUpdate);
+    dockUpdate();
   }
 
   // Liens du menu : défilement fiable vers la section (le décalage sous l'en-tête vient de scroll-padding-top en CSS).
