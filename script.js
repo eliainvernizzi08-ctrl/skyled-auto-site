@@ -40,14 +40,24 @@
     ['Comment payer ?', 'En espèces, en main propre, une fois le service terminé.']
   ];
 
+  // Messages Instagram : Instagram ne permet pas de préremplir un DM par lien,
+  // donc le message est copié au clic et le visiteur n'a plus qu'à le coller.
+  const IG = 'https://ig.me/m/skyledauto.ch';
+  const hello = 'Bonjour, comment allez-vous ? ';
+  const msgDefault = hello + 'J\'aimerais un devis pour ma voiture. Modèle et année : ';
+  const msgFor = what => `${hello}J'aimerais prendre ${what}. Modèle et année de ma voiture : `;
+  const pick = (msg, label) => `<a class="pick" href="${IG}" target="_blank" rel="noopener" data-msg="${msg.replace(/"/g, '&quot;')}" aria-label="${label}"></a>`;
+
   const chf = p => `${p}.-<small> CHF</small>`;
   const max = Math.max(...sky.map(t => t.n));
   document.getElementById('sky-prices').innerHTML = sky.map(t => `
     <li><b>${t.from ? '<small>dès </small>' : ''}${chf(t.price)}</b><span>${t.stars}</span>
-    <div class="bar" aria-hidden="true"><i style="width:${Math.round(t.n / max * 100)}%"></i></div></li>`).join('');
+    <div class="bar" aria-hidden="true"><i style="width:${Math.round(t.n / max * 100)}%"></i></div>
+    ${pick(msgFor(`le ciel étoilé ${t.stars} (${t.price} CHF)`), `Choisir le ciel étoilé ${t.stars} en DM`)}</li>`).join('');
 
   document.getElementById('led-prices').innerHTML = led.map(l => `
-    <article class="pack"><h3>${l.name}</h3><p>${l.detail}</p><b><small>dès </small>${chf(l.price)}</b></article>`).join('');
+    <article class="pack"><h3>${l.name}</h3><p>${l.detail}</p><b><small>dès </small>${chf(l.price)}</b><em>Choisir ›</em>
+    ${pick(msgFor(`le ${l.name.toLowerCase()} LED (dès ${l.price} CHF)`), `Choisir le ${l.name} en DM`)}</article>`).join('');
 
   document.getElementById('included').innerHTML = included.map(([t, d]) => `<li>${t}${d ? `<small>${d}</small>` : ''}</li>`).join('');
   document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('');
@@ -90,6 +100,32 @@
   };
   const skyObs = new ResizeObserver(draw);
   skyObs.observe(cv);
+
+  // Tous les boutons Instagram ouvrent la discussion et copient un message de départ.
+  document.querySelectorAll('a[href*="instagram.com/skyledauto.ch"]').forEach(a => {
+    a.href = IG;
+    if (!a.dataset.msg) a.dataset.msg = msgDefault;
+  });
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  let toastT;
+  const copy = txt => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(() => {});
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-msg]');
+    if (!a) return;
+    copy(a.dataset.msg);
+    toast.textContent = 'Message copié : collez-le dans la discussion Instagram';
+    toast.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 4500);
+  });
 
   // Bouton « rendez-vous » fixé en bas sur téléphone, visible seulement tout en bas de la page.
   const dock = document.querySelector('.dock');
