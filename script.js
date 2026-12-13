@@ -103,6 +103,22 @@
     dockUpdate();
   }
 
+  // Boutons Instagram sur téléphone : ouvrir l'app Instagram sur le profil,
+  // et la page web seulement si l'app ne s'ouvre pas.
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href*="instagram.com/skyledauto.ch"]');
+      if (!a) return;
+      e.preventDefault();
+      let t;
+      const stop = () => { clearTimeout(t); removeEventListener('pagehide', stop); document.removeEventListener('visibilitychange', stop); };
+      addEventListener('pagehide', stop);
+      document.addEventListener('visibilitychange', stop);
+      t = setTimeout(() => { stop(); location.href = a.href; }, 1500);
+      location.href = 'instagram://user?username=skyledauto.ch';
+    });
+  }
+
   // Liens du menu : défilement fiable vers la section (le décalage sous l'en-tête vient de scroll-padding-top en CSS).
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
