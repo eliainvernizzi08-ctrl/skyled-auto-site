@@ -42,12 +42,12 @@
 
   const chf = p => `${p}.-<small> CHF</small>`;
   const max = Math.max(...sky.map(t => t.n));
-  document.getElementById('sky-prices').innerHTML = sky.map(t => `
-    <li><b>${t.from ? '<small>dès </small>' : ''}${chf(t.price)}</b><span>${t.stars}</span>
+  document.getElementById('sky-prices').innerHTML = sky.map((t, i) => `
+    <li class="pickable" data-pick="ciel" data-i="${i}" role="button" tabindex="0" aria-label="Choisir ${t.stars}, ${t.price} CHF"><b>${t.from ? '<small>dès </small>' : ''}${chf(t.price)}</b><span>${t.stars}<em class="go">Choisir</em></span>
     <div class="bar" aria-hidden="true"><i style="width:${Math.round(t.n / max * 100)}%"></i></div></li>`).join('');
 
-  document.getElementById('led-prices').innerHTML = led.map(l => `
-    <article class="pack"><h3>${l.name}</h3><p>${l.detail}</p><b><small>dès </small>${chf(l.price)}</b></article>`).join('');
+  document.getElementById('led-prices').innerHTML = led.map((l, i) => `
+    <article class="pack pickable" data-pick="led" data-i="${i}" role="button" tabindex="0" aria-label="Choisir ${l.name}, dès ${l.price} CHF"><h3>${l.name}</h3><p>${l.detail}</p><b><small>dès </small>${chf(l.price)}</b><em class="go">Choisir</em></article>`).join('');
 
   document.getElementById('included').innerHTML = included.map(([t, d]) => `<li>${t}${d ? `<small>${d}</small>` : ''}</li>`).join('');
   document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('');
@@ -193,5 +193,21 @@
       status.className = 'status ko';
       status.innerHTML = `L'envoi n'a pas marché. <a href="${mailto(d)}">Envoyer par e-mail</a> (déjà rempli) ou <a href="https://www.instagram.com/skyledauto.ch/">écrivez-nous en DM</a>.`;
     } finally { btn.disabled = false; }
+  });
+
+  // Prix du haut cliquables : pré-sélectionnent la formule dans le formulaire et y descendent.
+  const pickFromPrice = el => {
+    const box = form.querySelectorAll(`.slide input[name="${el.dataset.pick}"]`)[+el.dataset.i];
+    if (!box) return;
+    if (!box.checked) { box.checked = true; box.dispatchEvent(new Event('change')); }
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.closest('fieldset').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    const card = box.closest('.card'), slide = card.parentElement;
+    slide.scrollTo({ left: card.offsetLeft - slide.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  };
+  document.querySelectorAll('.pickable').forEach(el => {
+    el.addEventListener('click', () => pickFromPrice(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickFromPrice(el); } });
   });
 }

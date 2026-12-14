@@ -147,6 +147,16 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
 .status.ok{color:#7ff0b5;font-weight:600}
 .status.ko{color:#ffd28a}
 
+.pickable{cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.pickable:hover{border-color:var(--acc);box-shadow:0 0 18px rgba(94,216,255,.25)}
+.pickable:active{transform:scale(.98)}
+.pickable:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.go{display:inline-block;font:700 11px Montserrat,sans-serif;font-style:normal;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.rows .go{margin-left:10px;vertical-align:1px}
+.pack{position:relative}.pack .go{position:absolute;right:14px;bottom:14px}
+@keyframes flash{0%,100%{transform:none}40%{transform:scale(1.05)}}
+.card.flash span{animation:flash .5s .35s}
+
 /* Téléphone */
 .chips,.dock,.mob{display:none}
 @media(max-width:600px){
@@ -170,6 +180,8 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
   .pack{padding:14px}
   .pack h3{font-size:14px}.pack p{font-size:13px;min-height:3em}
   .pack b{font-size:22px}.pack b small{font-size:12px}
+  .pack .go{position:static;margin-top:8px}
+  .rows .go{margin:4px 0 0;display:table}
   .led-wrap .photo{order:-1}
   .led-wrap .photo img{aspect-ratio:4/3;object-fit:cover}
   .trust{grid-template-columns:1fr 1fr;gap:10px}
