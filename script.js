@@ -21,7 +21,7 @@
     ['1 an de garantie', 'possibilité d\'un accord signé']
   ];
   const steps = [
-    ['Message', 'Vous nous écrivez sur Instagram avec le modèle de votre voiture.'],
+    ['Demande', 'Vous remplissez le formulaire de devis ou nous écrivez sur Instagram.'],
     ['Visite conseil', 'Nous analysons le plafond et fixons formule et prix.'],
     ['Prise en charge', 'Nous récupérons la voiture au moment convenu.'],
     ['Installation', 'Selon vos disponibilités.'],
@@ -128,4 +128,61 @@
   gal.addEventListener('scroll', upd, { passive: true });
   const galObs = new ResizeObserver(upd);
   galObs.observe(gal);
+
+  // Formulaire de demande : envoyé par e-mail via FormSubmit (gratuit, sans compte).
+  // La toute première demande déclenche un e-mail d'activation à cliquer dans la boîte skyledauto.ch@gmail.com.
+  const MAIL = 'skyledauto.ch@gmail.com';
+  const form = document.getElementById('demande');
+  const status = document.getElementById('status');
+  const services = [...form.querySelectorAll('input[name="service"]')];
+  const syncMore = () => services.forEach(c => { document.getElementById(c.dataset.more).hidden = !c.checked; });
+  services.forEach(c => c.addEventListener('change', () => { syncMore(); document.getElementById('e-service').hidden = true; }));
+  syncMore();
+
+  const collect = () => {
+    const f = new FormData(form);
+    const chosen = f.getAll('service');
+    const d = {
+      'Service': chosen.join(' + '),
+      'Formule ciel étoilé': chosen.includes('Ciel étoilé') ? f.get('formule_ciel') : '',
+      'Pack LED': chosen.includes('LED ambiance') ? f.get('pack_led') : '',
+      'Voiture': f.get('voiture').trim(),
+      'Année': f.get('annee').trim(),
+      'Toit ouvrant': f.get('toit_ouvrant'),
+      'Prénom': f.get('prenom').trim(),
+      'Contact': f.get('contact').trim(),
+      'Localité': f.get('localite').trim(),
+      'Message': f.get('message').trim()
+    };
+    Object.keys(d).forEach(k => { if (!d[k]) delete d[k]; });
+    return d;
+  };
+  const mailto = d => `mailto:${MAIL}?subject=${encodeURIComponent('Demande de devis ' + (d['Service'] || ''))}&body=${encodeURIComponent(Object.entries(d).map(([k, v]) => `${k} : ${v}`).join('\n'))}`;
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const noService = !services.some(c => c.checked);
+    document.getElementById('e-service').hidden = !noService;
+    if (noService) { services[0].focus(); return; }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (form._honey.value) return;
+    const d = collect();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; status.className = 'status'; status.textContent = 'Envoi en cours…';
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${MAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...d, _subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`, _template: 'table', ...(d['Contact'].includes('@') ? { _replyto: d['Contact'] } : {}) })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+      form.reset(); syncMore();
+      status.className = 'status ok';
+      status.textContent = `Merci ${d['Prénom']} ! Votre demande est envoyée, on vous répond rapidement.`;
+    } catch (err) {
+      status.className = 'status ko';
+      status.innerHTML = `L'envoi n'a pas marché. <a href="${mailto(d)}">Envoyer par e-mail</a> (déjà rempli) ou <a href="https://www.instagram.com/skyledauto.ch/">écrivez-nous en DM</a>.`;
+    } finally { btn.disabled = false; }
+  });
 }

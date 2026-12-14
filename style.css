@@ -109,6 +109,37 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
 .trust b{display:block;font:800 16px Montserrat,sans-serif;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
 .trust span{color:var(--mute);font-size:15px}
 
+/* Formulaire de demande */
+.contact-wrap{align-items:start}
+.contact .coords{margin-bottom:20px}
+.dm-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;color:var(--mute);margin:0}
+.req{display:grid;gap:18px;padding:clamp(18px,3vw,28px);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 0 50px rgba(94,216,255,.12)}
+.req fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.req legend{font:800 15px Montserrat,sans-serif;text-transform:uppercase;color:var(--acc);margin-bottom:10px;padding:0}
+.req label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d7e3f5}
+.req input,.req select,.req textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.req textarea{resize:vertical;min-height:84px}
+.req input:focus,.req select:focus,.req textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.req .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.req .opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.opt span{display:block;padding:14px 14px 14px 44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font:800 15px Montserrat,sans-serif;text-transform:uppercase;color:var(--ink);position:relative;transition:border-color .15s,background .15s}
+.opt span::before{content:"";position:absolute;left:14px;top:16px;width:18px;height:18px;border-radius:6px;border:2px solid var(--line)}
+.opt small{display:block;font:600 13px Inter,sans-serif;text-transform:none;color:var(--mute);margin-top:2px}
+.opt input:checked+span{border-color:var(--acc);background:linear-gradient(90deg,#14254a,#0c1528);box-shadow:0 0 18px rgba(94,216,255,.25)}
+.opt input:checked+span::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px #0c1528}
+.opt input:focus-visible+span{outline:3px solid var(--vio);outline-offset:2px}
+.more[hidden]{display:none!important}
+.err{margin:0;color:#ff9db0;font-size:14px}
+.err[hidden]{display:none}
+.hp{position:absolute!important;left:-9999px}
+.req .btn{justify-content:center;width:100%;cursor:pointer;font-size:16px}
+.req .btn:disabled{opacity:.6;cursor:wait}
+.status{margin:0;font-size:15px;min-height:1px}
+.status.ok{color:#7ff0b5;font-weight:600}
+.status.ko{color:#ffd28a}
+
 /* Téléphone */
 .chips,.dock,.mob{display:none}
 @media(max-width:600px){
@@ -125,7 +156,7 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
   .hero-txt{margin-top:-70px}
   .lead{font-size:16px}
   .ctas{flex-direction:column;align-items:stretch;margin-top:22px}
-  .ctas .btn,.contact .btn{justify-content:center;width:100%}
+  .ctas .btn,.contact .btn,.dm-line .btn{justify-content:center;width:100%}
   .rows li{padding:12px 14px;gap:4px 12px;grid-template-columns:minmax(0,7.6em) minmax(0,1fr)}
   .rows span{font-size:13px;padding-left:12px}
   .packs{grid-template-columns:1fr 1fr!important;gap:10px}
@@ -141,6 +172,13 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
   .steps li{padding:0 0 0 58px;min-height:42px}
   .steps li::after{top:48px;left:20px;right:auto;bottom:-14px;width:2px;height:auto}
   .coords{padding:18px;gap:10px 14px}
+  .contact-wrap{display:flex;flex-direction:column;gap:20px}
+  .contact-wrap>div{display:contents}
+  .contact-wrap h2,.contact-wrap .sub{order:-2;margin-bottom:0}
+  .contact-wrap .req{order:-1}
+  .contact .coords{margin:0}
+  .opt span{padding:12px 10px 12px 38px;font-size:14px}
+  .opt span::before{left:11px;top:14px}
   .foot{padding-bottom:24px}
   .dock.on{transform:none;opacity:1;pointer-events:auto}
   .dock{display:flex;justify-content:center;position:fixed;transition:transform .25s,opacity .25s;transform:translateY(140%);opacity:0;pointer-events:none;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 24px rgba(94,216,255,.35)}

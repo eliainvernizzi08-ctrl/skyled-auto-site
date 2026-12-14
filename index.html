@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyled Auto ciel étoilé</title>
-<meta name="description" content="Pose de ciels étoilés en fibre optique et d'éclairage d'ambiance LED pour voitures, à Neuchâtel et alentours. Tarifs transparents, devis gratuit en DM Instagram.">
+<meta name="description" content="Pose de ciels étoilés en fibre optique et d'éclairage d'ambiance LED pour voitures, à Neuchâtel et alentours. Tarifs transparents, demande de devis gratuit en ligne ou en DM Instagram.">
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap">
@@ -37,7 +37,7 @@
     <p class="kicker">Tarifs transparents · Sur mesure</p>
     <p class="lead">Pose de ciels étoilés et d'éclairage d'ambiance LED dans la région de Neuchâtel.</p>
     <div class="ctas">
-      <a class="btn" href="https://www.instagram.com/skyledauto.ch/">Prendre rendez-vous en DM</a>
+      <a class="btn" href="#contact">Demander un devis</a>
       <a class="btn ghost" href="#tarifs">Voir les tarifs</a>
     </div>
   </div>
@@ -92,7 +92,7 @@
     <h2>Qui sommes-nous&nbsp;?</h2>
     <ul class="trust">
       <li><b>Deux étudiants associés</b><span>Lancé par passion automobile et son esthétique.</span></li>
-      <li><b>Basés à Marin</b><span>Nous nous déplaçons aux alentours de Neuchâtel.</span></li>
+      <li><b>Basés à Neuchâtel</b><span>Nous nous déplaçons aux alentours de Neuchâtel.</span></li>
       <li><b>Expérience</b><span>Un savoir-faire acquis avant de lancer Skyled Auto.</span></li>
       <li><b>Sans avance</b><span>Vous payez en espèces, une fois le service terminé.</span></li>
     </ul>
@@ -126,18 +126,66 @@
 </section>
 
 <section id="contact" class="band contact">
-  <div class="wrap two">
+  <div class="wrap two contact-wrap">
     <div>
-      <h2>Prenez rendez-vous en DM</h2>
-      <p class="sub">Places limitées. Envoyez-nous le modèle et l'année de votre voiture en message privé pour votre devis gratuit.</p>
-      <a class="btn" href="https://www.instagram.com/skyledauto.ch/">Écrire à @skyledauto.ch</a>
+      <h2>Demandez votre devis</h2>
+      <p class="sub">Choisissez votre service, indiquez votre voiture et comment vous joindre. On vous répond rapidement avec un prix et une date. Places limitées.</p>
+      <dl class="coords">
+        <dt>Instagram</dt><dd>@skyledauto.ch</dd>
+        <dt>E-mail</dt><dd><a href="mailto:skyledauto.ch@gmail.com">skyledauto.ch@gmail.com</a></dd>
+        <dt>Paiement</dt><dd>En espèces, en main propre, après le service</dd>
+        <dt>Zone</dt><dd>Neuchâtel et alentours</dd>
+      </dl>
+      <p class="dm-line">Une question avant&nbsp;? <a class="btn ghost" href="https://www.instagram.com/skyledauto.ch/">Nous écrire en DM</a></p>
     </div>
-    <dl class="coords">
-      <dt>Instagram</dt><dd>@skyledauto.ch</dd>
-      <dt>E-mail</dt><dd><a href="mailto:skyledauto.ch@gmail.com">skyledauto.ch@gmail.com</a></dd>
-      <dt>Paiement</dt><dd>En espèces, en main propre, après le service</dd>
-      <dt>Zone</dt><dd>Neuchâtel et alentours</dd>
-    </dl>
+    <form id="demande" class="req" novalidate>
+      <fieldset>
+        <legend>1. Quel service&nbsp;?</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="service" value="Ciel étoilé" data-more="m-sky"><span>Ciel étoilé<small>300 à 600 CHF</small></span></label>
+          <label class="opt"><input type="checkbox" name="service" value="LED ambiance" data-more="m-led"><span>LED ambiance<small>dès 90 CHF</small></span></label>
+        </div>
+        <label id="m-sky" class="more" hidden>Formule ciel étoilé
+          <select name="formule_ciel">
+            <option>Je ne sais pas encore</option>
+            <option>250 à 300 étoiles (300 CHF)</option>
+            <option>450 étoiles (400 CHF)</option>
+            <option>600 étoiles (500 CHF)</option>
+            <option>800 étoiles (600 CHF)</option>
+          </select>
+        </label>
+        <label id="m-led" class="more" hidden>Pack LED
+          <select name="pack_led">
+            <option>Je ne sais pas encore</option>
+            <option>Pack avant (dès 90 CHF)</option>
+            <option>Pack ambiance (dès 190 CHF)</option>
+            <option>Pack intégral (dès 290 CHF)</option>
+            <option>Pack premium (dès 390 CHF)</option>
+          </select>
+        </label>
+        <p class="err" id="e-service" hidden>Choisissez au moins un service.</p>
+      </fieldset>
+      <fieldset>
+        <legend>2. Votre voiture</legend>
+        <label>Marque et modèle *<input name="voiture" required autocomplete="off" placeholder="Ex. BMW Série 3"></label>
+        <div class="row">
+          <label>Année<input name="annee" inputmode="numeric" maxlength="4" placeholder="Ex. 2019"></label>
+          <label>Toit ouvrant&nbsp;?
+            <select name="toit_ouvrant"><option>Je ne sais pas</option><option>Non</option><option>Oui</option></select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Vos coordonnées</legend>
+        <label>Prénom *<input name="prenom" required autocomplete="given-name"></label>
+        <label>Téléphone ou e-mail *<input name="contact" required autocomplete="email" placeholder="Pour vous répondre"></label>
+        <label>Localité<input name="localite" autocomplete="address-level2" placeholder="Ex. Neuchâtel"></label>
+        <label>Message (facultatif)<textarea name="message" rows="3" placeholder="Disponibilités, questions…"></textarea></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </fieldset>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -147,7 +195,7 @@
   <p>Neuchâtel et alentours · <a href="mailto:skyledauto.ch@gmail.com">skyledauto.ch@gmail.com</a></p>
 </footer>
 
-<a class="dock btn" href="https://www.instagram.com/skyledauto.ch/">Prendre rendez-vous en DM</a>
+<a class="dock btn" href="https://www.instagram.com/skyledauto.ch/">Nous écrire en DM</a>
 
 <script src="script.js"></script>
 </body>
