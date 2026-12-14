@@ -141,29 +141,16 @@
     <form id="demande" class="req" novalidate>
       <fieldset>
         <legend>1. Quel service&nbsp;?</legend>
-        <div class="opts">
-          <label class="opt"><input type="checkbox" name="service" value="Ciel étoilé" data-more="m-sky"><span>Ciel étoilé<small>300 à 600 CHF</small></span></label>
-          <label class="opt"><input type="checkbox" name="service" value="LED ambiance" data-more="m-led"><span>LED ambiance<small>dès 90 CHF</small></span></label>
+        <p class="hint">Glissez et touchez une formule. Ciel étoilé, LED ou les deux.</p>
+        <div class="pick">
+          <p class="pick-t">Ciel étoilé</p>
+          <div class="slide" id="pick-sky" data-group="Ciel étoilé"></div>
         </div>
-        <label id="m-sky" class="more" hidden>Formule ciel étoilé
-          <select name="formule_ciel">
-            <option>Je ne sais pas encore</option>
-            <option>250 à 300 étoiles (300 CHF)</option>
-            <option>450 étoiles (400 CHF)</option>
-            <option>600 étoiles (500 CHF)</option>
-            <option>800 étoiles (600 CHF)</option>
-          </select>
-        </label>
-        <label id="m-led" class="more" hidden>Pack LED
-          <select name="pack_led">
-            <option>Je ne sais pas encore</option>
-            <option>Pack avant (dès 90 CHF)</option>
-            <option>Pack ambiance (dès 190 CHF)</option>
-            <option>Pack intégral (dès 290 CHF)</option>
-            <option>Pack premium (dès 390 CHF)</option>
-          </select>
-        </label>
-        <p class="err" id="e-service" hidden>Choisissez au moins un service.</p>
+        <div class="pick">
+          <p class="pick-t">LED ambiance</p>
+          <div class="slide" id="pick-led" data-group="LED ambiance"></div>
+        </div>
+        <p class="err" id="e-service" hidden>Choisissez au moins une formule.</p>
       </fieldset>
       <fieldset>
         <legend>2. Votre voiture</legend>

@@ -134,18 +134,27 @@
   const MAIL = 'skyledauto.ch@gmail.com';
   const form = document.getElementById('demande');
   const status = document.getElementById('status');
-  const services = [...form.querySelectorAll('input[name="service"]')];
-  const syncMore = () => services.forEach(c => { document.getElementById(c.dataset.more).hidden = !c.checked; });
-  services.forEach(c => c.addEventListener('change', () => { syncMore(); document.getElementById('e-service').hidden = true; }));
-  syncMore();
+  // Choix des services : cartes coulissantes, une formule par ligne (ciel étoilé, LED), une ou les deux.
+  const cards = (id, name, items) => {
+    document.getElementById(id).innerHTML = items.map(([title, sub, price]) => `
+      <label class="card"><input type="checkbox" name="${name}" value="${title}${price ? ` (${price})` : ''}">
+      <span>${price ? `<b>${price.replace(/^dès /, '<small>dès</small>')}</b>` : '<b class="q">?</b>'}<i>${title}</i>${sub ? `<em>${sub}</em>` : ''}</span></label>`).join('');
+  };
+  cards('pick-sky', 'ciel', [...sky.map(t => [t.stars, '', `${t.price} CHF`]), ['Je ne sais pas encore', 'On vous conseille', '']]);
+  cards('pick-led', 'led', [...led.map(l => [l.name, l.detail, `dès ${l.price} CHF`]), ['Je ne sais pas encore', 'On vous conseille', '']]);
+  const services = [...form.querySelectorAll('.slide input')];
+  services.forEach(c => c.addEventListener('change', () => {
+    if (c.checked) services.forEach(o => { if (o !== c && o.name === c.name) o.checked = false; });
+    document.getElementById('e-service').hidden = true;
+  }));
 
   const collect = () => {
     const f = new FormData(form);
-    const chosen = f.getAll('service');
+    const ciel = f.get('ciel') || '', ledPick = f.get('led') || '';
     const d = {
-      'Service': chosen.join(' + '),
-      'Formule ciel étoilé': chosen.includes('Ciel étoilé') ? f.get('formule_ciel') : '',
-      'Pack LED': chosen.includes('LED ambiance') ? f.get('pack_led') : '',
+      'Service': [ciel && 'Ciel étoilé', ledPick && 'LED ambiance'].filter(Boolean).join(' + '),
+      'Formule ciel étoilé': ciel,
+      'Pack LED': ledPick,
       'Voiture': f.get('voiture').trim(),
       'Année': f.get('annee').trim(),
       'Toit ouvrant': f.get('toit_ouvrant'),
@@ -177,7 +186,7 @@
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-      form.reset(); syncMore();
+      form.reset();
       status.className = 'status ok';
       status.textContent = `Merci ${d['Prénom']} ! Votre demande est envoyée, on vous répond rapidement.`;
     } catch (err) {
