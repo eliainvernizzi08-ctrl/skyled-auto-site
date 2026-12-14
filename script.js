@@ -178,9 +178,13 @@
     const d = collect();
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; status.className = 'status'; status.textContent = 'Envoi en cours…';
+    // Jamais bloqué sur « Envoi en cours » : on abandonne après 15 secondes et on propose l'e-mail ou le DM.
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${MAIL}`, {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...d, _subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`, _template: 'table', ...(d['Contact'].includes('@') ? { _replyto: d['Contact'] } : {}) })
       });
@@ -191,8 +195,8 @@
       status.textContent = `Merci ${d['Prénom']} ! Votre demande est envoyée, on vous répond rapidement.`;
     } catch (err) {
       status.className = 'status ko';
-      status.innerHTML = `L'envoi n'a pas marché. <a href="${mailto(d)}">Envoyer par e-mail</a> (déjà rempli) ou <a href="https://www.instagram.com/skyledauto.ch/">écrivez-nous en DM</a>.`;
-    } finally { btn.disabled = false; }
+      status.innerHTML = `${err.name === 'AbortError' ? 'Le serveur ne répond pas.' : 'L\'envoi n\'a pas marché.'} <a href="${mailto(d)}">Envoyer par e-mail</a> (déjà rempli) ou <a href="https://www.instagram.com/skyledauto.ch/">écrivez-nous en DM</a>.`;
+    } finally { clearTimeout(timer); btn.disabled = false; }
   });
 
   // Prix du haut cliquables : pré-sélectionnent la formule dans le formulaire et y descendent.
