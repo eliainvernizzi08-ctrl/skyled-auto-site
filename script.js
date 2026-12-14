@@ -18,6 +18,7 @@
     ['Planification 1 à 3 semaines à l\'avance', 'uniquement en cas d\'indisponibilité de stock'],
     ['Installation soignée', 'selon vos disponibilités'],
     ['Test complet et réglage personnalisé sur application', ''],
+    ['3 mois de garantie', 'possibilité d\'un accord signé']
   ];
   const steps = [
     ['Demande', 'Vous remplissez le formulaire de devis ou nous écrivez sur Instagram.'],

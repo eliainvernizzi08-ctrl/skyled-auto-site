@@ -103,7 +103,6 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #inclus .checks{gap:18px 40px}
 #inclus .checks li{font-size:17px}
-@media(min-width:900px){#inclus .checks{grid-template-columns:repeat(6,1fr)}#inclus .checks li{grid-column:span 2}#inclus .checks li:nth-child(n+4){grid-column:span 3}}
 .lead-l{font-size:19px;font-weight:600;max-width:52ch;margin:0 0 .8em}
 .trust{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .trust li{padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
