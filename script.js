@@ -18,7 +18,7 @@
     ['Planification 1 à 3 semaines à l\'avance', 'uniquement en cas d\'indisponibilité de stock'],
     ['Installation soignée', 'selon vos disponibilités'],
     ['Test complet et réglage personnalisé sur application', ''],
-    ['1 an de garantie', 'possibilité d\'un accord signé']
+    ['3 mois de garantie', 'possibilité d\'un accord signé']
   ];
   const steps = [
     ['Demande', 'Vous remplissez le formulaire de devis ou nous écrivez sur Instagram.'],
@@ -42,12 +42,12 @@
 
   const chf = p => `${p}.-<small> CHF</small>`;
   const max = Math.max(...sky.map(t => t.n));
-  document.getElementById('sky-prices').innerHTML = sky.map(t => `
-    <li><b>${t.from ? '<small>dès </small>' : ''}${chf(t.price)}</b><span>${t.stars}</span>
+  document.getElementById('sky-prices').innerHTML = sky.map((t, i) => `
+    <li class="pickable" data-pick="ciel" data-i="${i}" role="button" tabindex="0" aria-label="Choisir ${t.stars}, ${t.price} CHF"><b>${t.from ? '<small>dès </small>' : ''}${chf(t.price)}</b><span>${t.stars}<em class="go">Choisir</em></span>
     <div class="bar" aria-hidden="true"><i style="width:${Math.round(t.n / max * 100)}%"></i></div></li>`).join('');
 
-  document.getElementById('led-prices').innerHTML = led.map(l => `
-    <article class="pack"><h3>${l.name}</h3><p>${l.detail}</p><b><small>dès </small>${chf(l.price)}</b></article>`).join('');
+  document.getElementById('led-prices').innerHTML = led.map((l, i) => `
+    <article class="pack pickable" data-pick="led" data-i="${i}" role="button" tabindex="0" aria-label="Choisir ${l.name}, dès ${l.price} CHF"><h3>${l.name}</h3><p>${l.detail}</p><b><small>dès </small>${chf(l.price)}</b><em class="go">Choisir</em></article>`).join('');
 
   document.getElementById('included').innerHTML = included.map(([t, d]) => `<li>${t}${d ? `<small>${d}</small>` : ''}</li>`).join('');
   document.getElementById('steps').innerHTML = steps.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('');
@@ -129,23 +129,33 @@
   const galObs = new ResizeObserver(upd);
   galObs.observe(gal);
 
-  // Formulaire de demande : envoyé par e-mail via FormSubmit (gratuit, sans compte).
-  // La toute première demande déclenche un e-mail d'activation à cliquer dans la boîte skyledauto.ch@gmail.com.
+  // Formulaire de demande : envoyé par e-mail via Web3Forms (gratuit) vers skyledauto.ch@gmail.com.
+  // Clé d'accès créée sur web3forms.com avec cette adresse (elle est faite pour être visible dans le site).
   const MAIL = 'skyledauto.ch@gmail.com';
+  const WEB3FORMS_KEY = '72ba0c94-545b-4e50-b1af-b16f3b256a4d';
   const form = document.getElementById('demande');
   const status = document.getElementById('status');
-  const services = [...form.querySelectorAll('input[name="service"]')];
-  const syncMore = () => services.forEach(c => { document.getElementById(c.dataset.more).hidden = !c.checked; });
-  services.forEach(c => c.addEventListener('change', () => { syncMore(); document.getElementById('e-service').hidden = true; }));
-  syncMore();
+  // Choix des services : cartes coulissantes, une formule par ligne (ciel étoilé, LED), une ou les deux.
+  const cards = (id, name, items) => {
+    document.getElementById(id).innerHTML = items.map(([title, sub, price]) => `
+      <label class="card"><input type="checkbox" name="${name}" value="${title}${price ? ` (${price})` : ''}">
+      <span>${price ? `<b>${price.replace(/^dès /, '<small>dès</small>')}</b>` : '<b class="q">?</b>'}<i>${title}</i>${sub ? `<em>${sub}</em>` : ''}</span></label>`).join('');
+  };
+  cards('pick-sky', 'ciel', [...sky.map(t => [t.stars, '', `${t.price} CHF`]), ['Je ne sais pas encore', 'On vous conseille', '']]);
+  cards('pick-led', 'led', [...led.map(l => [l.name, l.detail, `dès ${l.price} CHF`]), ['Je ne sais pas encore', 'On vous conseille', '']]);
+  const services = [...form.querySelectorAll('.slide input')];
+  services.forEach(c => c.addEventListener('change', () => {
+    if (c.checked) services.forEach(o => { if (o !== c && o.name === c.name) o.checked = false; });
+    document.getElementById('e-service').hidden = true;
+  }));
 
   const collect = () => {
     const f = new FormData(form);
-    const chosen = f.getAll('service');
+    const ciel = f.get('ciel') || '', ledPick = f.get('led') || '';
     const d = {
-      'Service': chosen.join(' + '),
-      'Formule ciel étoilé': chosen.includes('Ciel étoilé') ? f.get('formule_ciel') : '',
-      'Pack LED': chosen.includes('LED ambiance') ? f.get('pack_led') : '',
+      'Service': [ciel && 'Ciel étoilé', ledPick && 'LED ambiance'].filter(Boolean).join(' + '),
+      'Formule ciel étoilé': ciel,
+      'Pack LED': ledPick,
       'Voiture': f.get('voiture').trim(),
       'Année': f.get('annee').trim(),
       'Toit ouvrant': f.get('toit_ouvrant'),
@@ -169,20 +179,47 @@
     const d = collect();
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; status.className = 'status'; status.textContent = 'Envoi en cours…';
+    // Jamais bloqué sur « Envoi en cours » : on abandonne après 15 secondes et on propose l'e-mail ou le DM.
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${MAIL}`, {
+      if (!WEB3FORMS_KEY) throw new Error('clé manquante');
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...d, _subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`, _template: 'table', ...(d['Contact'].includes('@') ? { _replyto: d['Contact'] } : {}) })
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`,
+          from_name: 'Site Skyled Auto',
+          ...(d['Contact'].includes('@') ? { replyto: d['Contact'] } : {}),
+          ...d
+        })
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-      form.reset(); syncMore();
+      form.reset();
       status.className = 'status ok';
       status.textContent = `Merci ${d['Prénom']} ! Votre demande est envoyée, on vous répond rapidement.`;
     } catch (err) {
       status.className = 'status ko';
-      status.innerHTML = `L'envoi n'a pas marché. <a href="${mailto(d)}">Envoyer par e-mail</a> (déjà rempli) ou <a href="https://www.instagram.com/skyledauto.ch/">écrivez-nous en DM</a>.`;
-    } finally { btn.disabled = false; }
+      status.innerHTML = `${err.name === 'AbortError' ? 'Le serveur ne répond pas.' : 'L\'envoi n\'a pas marché.'} <a href="${mailto(d)}">Envoyer par e-mail</a> (déjà rempli) ou <a href="https://www.instagram.com/skyledauto.ch/">écrivez-nous en DM</a>.`;
+    } finally { clearTimeout(timer); btn.disabled = false; }
+  });
+
+  // Prix du haut cliquables : pré-sélectionnent la formule dans le formulaire et y descendent.
+  const pickFromPrice = el => {
+    const box = form.querySelectorAll(`.slide input[name="${el.dataset.pick}"]`)[+el.dataset.i];
+    if (!box) return;
+    if (!box.checked) { box.checked = true; box.dispatchEvent(new Event('change')); }
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.closest('fieldset').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    const card = box.closest('.card'), slide = card.parentElement;
+    slide.scrollTo({ left: card.offsetLeft - slide.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  };
+  document.querySelectorAll('.pickable').forEach(el => {
+    el.addEventListener('click', () => pickFromPrice(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickFromPrice(el); } });
   });
 }
