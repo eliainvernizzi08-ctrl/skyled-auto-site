@@ -143,6 +143,8 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
 .hp{position:absolute!important;left:-9999px}
 .req .btn{justify-content:center;width:100%;cursor:pointer;font-size:16px}
 .req .btn:disabled{opacity:.6;cursor:wait}
+.reassure{margin:-6px 0 0;font-size:14px;color:var(--mute);text-align:center}
+.reassure b{color:var(--ink)}
 .status{margin:0;font-size:15px;min-height:1px}
 .status.ok{color:#7ff0b5;font-weight:600}
 .status.ko{color:#ffd28a}
