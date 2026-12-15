@@ -143,8 +143,8 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
 .hp{position:absolute!important;left:-9999px}
 .req .btn{justify-content:center;width:100%;cursor:pointer;font-size:16px}
 .req .btn:disabled{opacity:.6;cursor:wait}
-.reassure{margin:-6px 0 0;font-size:14px;color:var(--mute);text-align:center}
-.reassure b{color:var(--ink)}
+.engage{margin:0 0 20px;padding:12px 16px;border-left:3px solid var(--acc);border-radius:0 12px 12px 0;background:rgba(94,216,255,.07);color:#d3dbe8;font-size:15px;max-width:62ch}
+.engage b{color:var(--acc)}
 .status{margin:0;font-size:15px;min-height:1px}
 .status.ok{color:#7ff0b5;font-weight:600}
 .status.ko{color:#ffd28a}
@@ -195,7 +195,7 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
   .coords{padding:18px;gap:10px 14px}
   .contact-wrap{display:flex;flex-direction:column;gap:20px}
   .contact-wrap>div{display:contents}
-  .contact-wrap h2,.contact-wrap .sub{order:-2;margin-bottom:0}
+  .contact-wrap h2,.contact-wrap .sub,.contact-wrap .engage{order:-2;margin-bottom:0}
   .contact-wrap .req{order:-1}
   .contact .coords{margin:0}
   .req .card{flex-basis:42%}
