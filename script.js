@@ -132,7 +132,7 @@
   // Formulaire de demande : envoyé par e-mail via Web3Forms (gratuit) vers skyledauto.ch@gmail.com.
   // Clé d'accès créée sur web3forms.com avec cette adresse (elle est faite pour être visible dans le site).
   const MAIL = 'skyledauto.ch@gmail.com';
-  const WEB3FORMS_KEY = '';
+  const WEB3FORMS_KEY = '72ba0c94-545b-4e50-b1af-b16f3b256a4d';
   const form = document.getElementById('demande');
   const status = document.getElementById('status');
   // Choix des services : cartes coulissantes, une formule par ligne (ciel étoilé, LED), une ou les deux.
