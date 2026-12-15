@@ -129,9 +129,10 @@
   const galObs = new ResizeObserver(upd);
   galObs.observe(gal);
 
-  // Formulaire de demande : envoyé par e-mail via FormSubmit (gratuit, sans compte).
-  // La toute première demande déclenche un e-mail d'activation à cliquer dans la boîte skyledauto.ch@gmail.com.
+  // Formulaire de demande : envoyé par e-mail via Web3Forms (gratuit) vers skyledauto.ch@gmail.com.
+  // Clé d'accès créée sur web3forms.com avec cette adresse (elle est faite pour être visible dans le site).
   const MAIL = 'skyledauto.ch@gmail.com';
+  const WEB3FORMS_KEY = '';
   const form = document.getElementById('demande');
   const status = document.getElementById('status');
   // Choix des services : cartes coulissantes, une formule par ligne (ciel étoilé, LED), une ou les deux.
@@ -182,11 +183,18 @@
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 15000);
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${MAIL}`, {
+      if (!WEB3FORMS_KEY) throw new Error('clé manquante');
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...d, _subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`, _template: 'table', ...(d['Contact'].includes('@') ? { _replyto: d['Contact'] } : {}) })
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`,
+          from_name: 'Site Skyled Auto',
+          ...(d['Contact'].includes('@') ? { replyto: d['Contact'] } : {}),
+          ...d
+        })
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
