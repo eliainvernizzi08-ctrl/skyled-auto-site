@@ -14,7 +14,7 @@
   ];
   const included = [
     ['Déplacement et conseil sur place gratuits', 'pour analyser votre véhicule'],
-    ['Prise en charge gratuite et disponible', 'on vient chercher votre voiture'],
+    ['Prise en charge gratuite jusqu\'à 20 km', 'on vient chercher votre voiture, au-delà frais de déplacement'],
     ['Planification 1 à 3 semaines à l\'avance', 'uniquement en cas d\'indisponibilité de stock'],
     ['Installation soignée', 'selon vos disponibilités'],
     ['Test complet et réglage personnalisé sur application', ''],
@@ -37,6 +37,7 @@
     ['Est-ce compatible avec un toit ouvrant ?', 'Dans la plupart des cas, avec moins de surface disponible. Nous le vérifions lors de la visite conseil.'],
     ['Est-ce que ça vide la batterie ?', 'Les LED consomment peu. Le branchement exact est choisi pour chaque véhicule.'],
     ['Peut-on combiner ciel étoilé et LED ambiance ?', 'Oui, les deux se règlent depuis l\'application.'],
+    ['Venez-vous chercher la voiture partout ?', 'Oui. C\'est gratuit jusqu\'à 20 km. Au-delà, des frais de déplacement s\'ajoutent et sont indiqués dans votre devis.'],
     ['Comment payer ?', 'En espèces, en main propre, une fois le service terminé.']
   ];
 
