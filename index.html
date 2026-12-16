@@ -162,14 +162,14 @@
             <select name="toit_ouvrant"><option>Je ne sais pas</option><option>Non</option><option>Oui</option></select>
           </label>
         </div>
-        <div class="pick">
-          <p class="pick-t">Déplacement de la voiture *</p>
-          <div class="duo">
-            <label class="card"><input type="radio" name="deplacement" value="Je l'amène moi-même" required><span><i>Je l'amène</i><em>Je vous dépose la voiture</em></span></label>
-            <label class="card"><input type="radio" name="deplacement" value="Vous venez la chercher"><span><i>Venez la chercher</i><em>Gratuit dans le canton de Neuchâtel</em></span></label>
-            <label class="card"><input type="radio" name="deplacement" value="Je ne sais pas encore"><span><i>Je ne sais pas encore</i><em>On en parle ensemble</em></span></label>
-          </div>
-        </div>
+        <label>Déplacement de la voiture * <small class="req-note">(on vient la chercher gratuitement dans le canton de Neuchâtel)</small>
+          <select name="deplacement" required>
+            <option value="" disabled selected>Choisir…</option>
+            <option value="Je l'amène moi-même">Je l'amène moi-même</option>
+            <option value="Vous venez la chercher">Venez la chercher</option>
+            <option value="Je ne sais pas encore">Je ne sais pas encore</option>
+          </select>
+        </label>
       </fieldset>
       <fieldset>
         <legend>3. Vos coordonnées</legend>
