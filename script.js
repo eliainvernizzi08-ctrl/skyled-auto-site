@@ -13,8 +13,8 @@
     { name: 'Pack premium', detail: 'Avec aérateurs turbine lumineux', price: 390 }
   ];
   const included = [
-    ['Déplacement et conseil sur place gratuits', 'pour analyser votre véhicule'],
-    ['Prise en charge gratuite et disponible', 'on vient chercher votre voiture'],
+    ['Visite conseil gratuite jusqu\'à 20 km', 'pour analyser votre véhicule, au-delà frais de déplacement'],
+    ['Prise en charge gratuite jusqu\'à 20 km', 'on vient chercher votre voiture, au-delà frais de déplacement'],
     ['Planification 1 à 3 semaines à l\'avance', 'uniquement en cas d\'indisponibilité de stock'],
     ['Installation soignée', 'selon vos disponibilités'],
     ['Test complet et réglage personnalisé sur application', ''],
@@ -37,6 +37,7 @@
     ['Est-ce compatible avec un toit ouvrant ?', 'Dans la plupart des cas, avec moins de surface disponible. Nous le vérifions lors de la visite conseil.'],
     ['Est-ce que ça vide la batterie ?', 'Les LED consomment peu. Le branchement exact est choisi pour chaque véhicule.'],
     ['Peut-on combiner ciel étoilé et LED ambiance ?', 'Oui, les deux se règlent depuis l\'application.'],
+    ['Vous vous déplacez partout ?', 'Oui. La visite conseil et la prise en charge de la voiture sont gratuites jusqu\'à 20 km. Au-delà, des frais de déplacement s\'ajoutent et sont indiqués dans votre devis.'],
     ['Comment payer ?', 'En espèces, en main propre, une fois le service terminé.']
   ];
 
@@ -160,7 +161,7 @@
       'Année': f.get('annee').trim(),
       'Toit ouvrant': f.get('toit_ouvrant'),
       'Prénom': f.get('prenom').trim(),
-      'Contact': f.get('contact').trim(),
+      'E-mail': f.get('email').trim(),
       'Localité': f.get('localite').trim(),
       'Message': f.get('message').trim()
     };
@@ -192,7 +193,7 @@
           access_key: WEB3FORMS_KEY,
           subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`,
           from_name: 'Site Skyled Auto',
-          ...(d['Contact'].includes('@') ? { replyto: d['Contact'] } : {}),
+          replyto: d['E-mail'],
           ...d
         })
       });
