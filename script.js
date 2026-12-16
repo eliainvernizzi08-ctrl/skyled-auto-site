@@ -160,6 +160,7 @@
       'Voiture': f.get('voiture').trim(),
       'Année': f.get('annee').trim(),
       'Toit ouvrant': f.get('toit_ouvrant'),
+      'Déplacement': f.get('deplacement') || '',
       'Prénom': f.get('prenom').trim(),
       'E-mail': f.get('email').trim(),
       'Localité': f.get('localite').trim(),
