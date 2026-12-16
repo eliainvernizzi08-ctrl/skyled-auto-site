@@ -160,7 +160,7 @@
       'Année': f.get('annee').trim(),
       'Toit ouvrant': f.get('toit_ouvrant'),
       'Prénom': f.get('prenom').trim(),
-      'Contact': f.get('contact').trim(),
+      'E-mail': f.get('email').trim(),
       'Localité': f.get('localite').trim(),
       'Message': f.get('message').trim()
     };
@@ -192,7 +192,7 @@
           access_key: WEB3FORMS_KEY,
           subject: `Nouvelle demande : ${d['Service']} · ${d['Voiture']}`,
           from_name: 'Site Skyled Auto',
-          ...(d['Contact'].includes('@') ? { replyto: d['Contact'] } : {}),
+          replyto: d['E-mail'],
           ...d
         })
       });

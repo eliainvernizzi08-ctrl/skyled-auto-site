@@ -166,7 +166,7 @@
       <fieldset>
         <legend>3. Vos coordonnées</legend>
         <label>Prénom *<input name="prenom" required autocomplete="given-name"></label>
-        <label>Téléphone ou e-mail *<input name="contact" required autocomplete="email" placeholder="Pour vous répondre"></label>
+        <label>E-mail * <small class="req-note">(obligatoire, pour vous répondre)</small><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="exemple@gmail.com"></label>
         <label>Localité<input name="localite" autocomplete="address-level2" placeholder="Ex. Neuchâtel"></label>
         <label>Message (facultatif)<textarea name="message" rows="3" placeholder="Disponibilités, questions…"></textarea></label>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">

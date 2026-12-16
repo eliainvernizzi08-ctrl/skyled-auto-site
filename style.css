@@ -138,6 +138,7 @@ a:focus-visible,summary:focus-visible,.gallery:focus-visible{outline:3px solid v
 .card input:checked+span::after{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%2304101a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--acc)}
 .card input:focus-visible+span{outline:3px solid var(--vio);outline-offset:2px}
 .more[hidden]{display:none!important}
+.req-note{font-weight:500;color:var(--mute)}
 .err{margin:0;color:#ff9db0;font-size:14px}
 .err[hidden]{display:none}
 .hp{position:absolute!important;left:-9999px}
